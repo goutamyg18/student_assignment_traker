@@ -12,12 +12,13 @@ form.addEventListener("submit", function(event) {
 
     const title = document.getElementById("title").value;
     const subject = document.getElementById("subject").value;
-    const dueDate = document.getElementById("dueDate").value;
+    const priority = document.getElementById("priority").value;
 
     const assignment = {
         id: Date.now(),
         title: title,
         subject: subject,
+        priority: priority,
         dueDate: dueDate,
         completed: false
     };
