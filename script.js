@@ -140,3 +140,25 @@ function updateSummary() {
     document.getElementById("completed").textContent = completed;
 }
 displayAssignments();
+const priority = document.createElement("p");
+priority.textContent = "Priority: " + assignment.priority;
+document.getElementById("statusFilter")
+.addEventListener("change", function() {
+
+    const filterValue = this.value;
+
+    const filtered = assignments.filter(function(item) {
+
+        if (filterValue === "pending") {
+            return !item.completed;
+        }
+
+        if (filterValue === "completed") {
+            return item.completed;
+        }
+
+        return true;
+    });
+
+    displayFilteredAssignments(filtered);
+});
